@@ -1,0 +1,1679 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Aprendamos Excel! – Clase 1</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* ==========================================
+           VARIABLES Y RESET GLOBAL
+        ========================================== */
+        :root {
+            --verde:     #1D7A45;
+            --verde-cl:  #2ECC71;
+            --verde-bg:  #E8F8F0;
+            --amarillo:  #F5B800;
+            --amarillo-bg: #FFFBEA;
+            --azul:      #2E86DE;
+            --azul-cl:   #AED6F1;
+            --azul-bg:   #EAF4FD;
+            --rojo:      #E74C3C;
+            --naranja:   #F39C12;
+            --morado:    #8E44AD;
+            --bg:        #F0FAF4;
+            --blanco:    #FFFFFF;
+            --gris-cl:   #F4F6F8;
+            --gris:      #B2BEC3;
+            --texto:     #2D3436;
+            --font-titulo: 'Fredoka One', cursive;
+            --font-cuerpo: 'Nunito', sans-serif;
+            --radio:     20px;
+            --sombra:    0 8px 28px rgba(0,0,0,0.10);
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-cuerpo);
+            background: var(--bg);
+            color: var(--texto);
+            overflow-x: hidden;
+        }
+
+        /* ==========================================
+           SISTEMA DE PANTALLAS (SCREENS)
+        ========================================== */
+        .screen {
+            display: none;
+            min-height: 100vh;
+            padding: 2rem 1.5rem;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            animation: fadeUp 0.5s ease both;
+        }
+        .screen.active { display: flex; }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to   { opacity: 1; transform: translateY(0);    }
+        }
+
+        /* ==========================================
+           BOTONES MONTESSORI – GRANDES Y CLAROS
+        ========================================== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: .6rem;
+            background: var(--azul);
+            color: #fff;
+            border: none;
+            padding: 1rem 2.4rem;
+            font-family: var(--font-titulo);
+            font-size: 1.4rem;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 6px 0 #1a5fa0;
+            transition: transform .15s, box-shadow .15s;
+            text-align: center;
+            margin: .7rem;
+            user-select: none;
+        }
+        .btn:hover  { transform: translateY(2px);  box-shadow: 0 4px 0 #1a5fa0; }
+        .btn:active { transform: translateY(6px);  box-shadow: 0 0   0 #1a5fa0; }
+        .btn-verde   { background: var(--verde-cl); box-shadow: 0 6px 0 #1a9c52; }
+        .btn-verde:hover  { box-shadow: 0 4px 0 #1a9c52; }
+        .btn-rojo    { background: var(--rojo);     box-shadow: 0 6px 0 #a93226; }
+        .btn-rojo:hover   { box-shadow: 0 4px 0 #a93226; }
+        .btn-amarillo { background: var(--amarillo); box-shadow: 0 6px 0 #c49000; color: #333; }
+        .btn-amarillo:hover { box-shadow: 0 4px 0 #c49000; }
+
+        /* ==========================================
+           TÍTULOS Y TEXTO DE SECCIÓN
+        ========================================== */
+        .sec-titulo {
+            font-family: var(--font-titulo);
+            font-size: 2.4rem;
+            color: var(--verde);
+            text-align: center;
+            margin-bottom: .4rem;
+        }
+        .sec-desc {
+            font-size: 1.15rem;
+            color: #555;
+            text-align: center;
+            max-width: 700px;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        /* ==========================================
+           TOAST / RETROALIMENTACIÓN
+        ========================================== */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%) translateY(120px);
+            background: var(--verde-cl);
+            color: #fff;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-family: var(--font-titulo);
+            font-size: 1.2rem;
+            box-shadow: 0 8px 24px rgba(0,0,0,.2);
+            transition: transform .4s cubic-bezier(.175,.885,.32,1.275);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            gap: .7rem;
+            max-width: 90vw;
+            text-align: center;
+        }
+        .toast.show   { transform: translateX(-50%) translateY(0); }
+        .toast.error  { background: var(--rojo); }
+
+        /* ==========================================
+           1. PORTADA
+        ========================================== */
+        #portada {
+            background: linear-gradient(135deg, #d4f7e5 0%, #fef9e7 60%, #d6eaf8 100%);
+            justify-content: center;
+            text-align: center;
+            gap: 1rem;
+        }
+
+        .portada-icono {
+            font-size: 7rem;
+            color: var(--verde);
+            animation: flotar 3s ease-in-out infinite;
+            filter: drop-shadow(0 8px 16px rgba(30,125,70,.25));
+        }
+
+        .portada-titulo {
+            font-family: var(--font-titulo);
+            font-size: 3.8rem;
+            color: var(--verde);
+            text-shadow: 3px 3px 0 rgba(255,255,255,.7);
+            animation: latido 2.5s ease-in-out infinite;
+        }
+
+        .portada-sub {
+            font-size: 1.4rem;
+            color: #4a4a4a;
+            font-weight: 700;
+        }
+
+        /* Tablita decorativa portada */
+        .portada-tabla {
+            display: grid;
+            grid-template-columns: 50px repeat(4, 60px);
+            grid-template-rows: 30px repeat(3, 40px);
+            gap: 3px;
+            margin: 1.2rem auto;
+            background: rgba(255,255,255,.5);
+            padding: 12px;
+            border-radius: 14px;
+            box-shadow: var(--sombra);
+        }
+        .portada-tabla .ph {
+            background: var(--verde);
+            border-radius: 4px;
+        }
+        .portada-tabla .pc {
+            background: var(--azul-cl);
+            border-radius: 4px;
+        }
+        .portada-tabla .pe {
+            background: #fff;
+            border: 2px solid #cce5d8;
+            border-radius: 4px;
+        }
+        .portada-tabla .phe {
+            background: var(--amarillo);
+            border-radius: 4px;
+        }
+
+        /* Insignias de nivel */
+        .badges {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: .5rem;
+        }
+        .badge {
+            background: #fff;
+            border-radius: 50px;
+            padding: .4rem 1.2rem;
+            font-size: .95rem;
+            font-weight: 700;
+            border: 2.5px solid var(--verde-cl);
+            color: var(--verde);
+        }
+
+        @keyframes flotar {
+            0%,100% { transform: translateY(0)    rotate(0deg); }
+            50%      { transform: translateY(-14px) rotate(4deg); }
+        }
+        @keyframes latido {
+            0%,100% { transform: scale(1); }
+            50%      { transform: scale(1.04); }
+        }
+
+        /* ==========================================
+           2. TEORÍA
+        ========================================== */
+        #teoria { background: var(--blanco); }
+
+        .teoria-layout {
+            display: flex;
+            gap: 1.5rem;
+            max-width: 1100px;
+            width: 100%;
+        }
+
+        /* Menú lateral */
+        .teoria-menu {
+            flex: 0 0 220px;
+            display: flex;
+            flex-direction: column;
+            gap: .8rem;
+        }
+
+        .tmenu-item {
+            background: var(--gris-cl);
+            border: 3px solid #dfe6e9;
+            padding: 1rem 1.2rem;
+            border-radius: 16px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 1.05rem;
+            display: flex;
+            align-items: center;
+            gap: .8rem;
+            transition: all .2s;
+            user-select: none;
+        }
+        .tmenu-item:hover,
+        .tmenu-item.activo {
+            border-color: var(--verde-cl);
+            background: var(--verde-bg);
+            color: var(--verde);
+            transform: scale(1.02);
+        }
+
+        /* Panel de contenido teoría */
+        .teoria-panel {
+            flex: 1;
+            background: var(--gris-cl);
+            border-radius: 24px;
+            padding: 2rem;
+            border: 3px solid #dfe6e9;
+            min-height: 420px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            justify-content: flex-start;
+        }
+
+        .teoria-icono-grande {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .teoria-titulo-card {
+            font-family: var(--font-titulo);
+            font-size: 1.9rem;
+            margin-bottom: .8rem;
+        }
+
+        .teoria-texto {
+            font-size: 1.15rem;
+            line-height: 1.7;
+            max-width: 520px;
+            margin-bottom: 1.2rem;
+        }
+
+        /* Caja de misión mini */
+        .mision-box {
+            background: var(--amarillo-bg);
+            border: 2.5px dashed var(--amarillo);
+            border-radius: 14px;
+            padding: 1rem 1.5rem;
+            width: 100%;
+            max-width: 500px;
+            text-align: left;
+        }
+
+        .mision-box h4 { color: var(--naranja); margin-bottom: .4rem; font-size: 1rem; }
+
+        .spot-interactivo {
+            display: inline-block;
+            margin-top: .5rem;
+            background: var(--verde-bg);
+            border: 2.5px solid var(--verde-cl);
+            color: var(--verde);
+            padding: .5rem 1.4rem;
+            border-radius: 50px;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all .2s;
+            user-select: none;
+        }
+        .spot-interactivo:hover  { background: var(--verde-cl); color: #fff; }
+        .spot-interactivo:active { background: var(--verde);    color: #fff; }
+
+        /* Grid visual de partes de Excel */
+        .partes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 1rem;
+            width: 100%;
+            max-width: 520px;
+            margin-bottom: 1rem;
+        }
+        .parte-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 1.2rem .8rem;
+            text-align: center;
+            border: 3px solid #dfe6e9;
+            transition: transform .2s, border-color .2s;
+            cursor: default;
+        }
+        .parte-card:hover { transform: scale(1.06); border-color: var(--verde-cl); }
+        .parte-card .pc-ico { font-size: 2.2rem; margin-bottom: .4rem; }
+        .parte-card .pc-nom { font-weight: 800; font-size: .95rem; margin-bottom: .2rem; }
+        .parte-card .pc-des { font-size: .82rem; color: #636e72; }
+
+        /* ==========================================
+           3. SIMULADOR DE HOJA DE CÁLCULO
+        ========================================== */
+        #simulador { background: var(--azul-bg); }
+
+        .sim-excel-wrap {
+            background: #fff;
+            border-radius: 20px;
+            box-shadow: var(--sombra);
+            overflow: hidden;
+            max-width: 860px;
+            width: 100%;
+            border: 3px solid #c8e6f9;
+        }
+
+        /* Barra de nombre de archivo */
+        .sim-topbar {
+            background: #217346;
+            color: #fff;
+            padding: .6rem 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: .8rem;
+            font-weight: 700;
+            font-size: 1rem;
+        }
+        .sim-topbar .dot {
+            width: 14px; height: 14px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        /* Barra de fórmulas */
+        .sim-formula-bar {
+            background: #f3f3f3;
+            border-bottom: 2px solid #ddd;
+            padding: .5rem 1rem;
+            display: flex;
+            align-items: center;
+            gap: .8rem;
+            font-size: .95rem;
+        }
+        .sim-celda-label {
+            background: #fff;
+            border: 1.5px solid #c5c5c5;
+            padding: .25rem .7rem;
+            border-radius: 5px;
+            min-width: 60px;
+            text-align: center;
+            font-weight: 700;
+            color: #217346;
+            font-size: 1rem;
+        }
+        .sim-formula-input {
+            flex: 1;
+            border: 1.5px solid #c5c5c5;
+            padding: .25rem .7rem;
+            border-radius: 5px;
+            font-family: var(--font-cuerpo);
+            font-size: 1rem;
+            background: #fff;
+            color: #333;
+            outline: none;
+        }
+
+        /* Cabeceras de columna */
+        .sim-col-headers {
+            display: flex;
+            border-bottom: 2px solid #ddd;
+        }
+        .sim-corner {
+            width: 46px;
+            background: #e8e8e8;
+            border-right: 1.5px solid #ddd;
+            flex-shrink: 0;
+        }
+        .sim-col-h {
+            flex: 1;
+            text-align: center;
+            padding: .35rem 0;
+            background: #e8e8e8;
+            border-right: 1.5px solid #ddd;
+            font-weight: 800;
+            font-size: .95rem;
+            color: #444;
+        }
+        .sim-col-h.resaltado { background: #c7e9d5; color: #1a6b36; }
+
+        /* Filas de la tabla simulada */
+        .sim-tabla {
+            display: flex;
+            flex-direction: column;
+        }
+        .sim-row {
+            display: flex;
+            border-bottom: 1.5px solid #eee;
+        }
+        .sim-row-num {
+            width: 46px;
+            text-align: center;
+            padding: .45rem 0;
+            background: #e8e8e8;
+            border-right: 1.5px solid #ddd;
+            font-weight: 700;
+            font-size: .9rem;
+            color: #555;
+            flex-shrink: 0;
+        }
+        .sim-row-num.resaltado { background: #c7e9d5; color: #1a6b36; }
+
+        /* Celda individual */
+        .sim-celda {
+            flex: 1;
+            border-right: 1.5px solid #eee;
+            padding: .45rem .5rem;
+            font-size: .95rem;
+            cursor: pointer;
+            transition: background .15s;
+            min-height: 36px;
+            text-align: center;
+        }
+        .sim-celda:hover   { background: #e2f0fb; }
+        .sim-celda.activa  { background: #c7e9d5 !important; outline: 2.5px solid #217346; z-index: 1; }
+
+        /* Leyenda interactiva */
+        .sim-leyenda {
+            display: flex;
+            gap: 1.2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 1rem;
+            max-width: 860px;
+        }
+        .ley-item {
+            display: flex;
+            align-items: center;
+            gap: .4rem;
+            font-weight: 700;
+            font-size: .95rem;
+        }
+        .ley-caja {
+            width: 22px; height: 22px;
+            border-radius: 5px;
+        }
+
+        /* Panel info de celda seleccionada */
+        .sim-info-panel {
+            background: #fff;
+            border: 3px solid var(--verde-cl);
+            border-radius: 16px;
+            padding: 1rem 1.5rem;
+            max-width: 860px;
+            width: 100%;
+            text-align: center;
+            display: none;
+            font-size: 1.1rem;
+        }
+        .sim-info-panel.visible { display: block; animation: fadeUp .3s ease both; }
+        .sim-info-panel .cel-grande {
+            font-family: var(--font-titulo);
+            font-size: 2.2rem;
+            color: var(--verde);
+        }
+
+        /* ==========================================
+           4. QUIZ
+        ========================================== */
+        #quiz { background: var(--amarillo-bg); }
+
+        .quiz-marcador {
+            font-family: var(--font-titulo);
+            font-size: 1.5rem;
+            color: var(--naranja);
+            margin-bottom: .8rem;
+        }
+
+        .quiz-card {
+            background: #fff;
+            border-radius: 24px;
+            padding: 2rem;
+            box-shadow: var(--sombra);
+            max-width: 620px;
+            width: 100%;
+        }
+
+        .progreso-barra-wrap {
+            background: #eee;
+            border-radius: 50px;
+            height: 14px;
+            width: 100%;
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+        }
+        .progreso-barra {
+            background: var(--verde-cl);
+            height: 100%;
+            width: 0%;
+            border-radius: 50px;
+            transition: width .35s ease;
+        }
+
+        .quiz-pregunta {
+            font-size: 1.35rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            line-height: 1.5;
+            color: var(--texto);
+        }
+
+        .quiz-opciones {
+            display: flex;
+            flex-direction: column;
+            gap: .9rem;
+        }
+
+        .opcion-btn {
+            background: #f9f9f9;
+            border: 3px solid #e0e0e0;
+            padding: 1rem 1.2rem;
+            border-radius: 16px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: var(--font-cuerpo);
+            text-align: left;
+            transition: all .2s;
+            display: flex;
+            align-items: center;
+            gap: .8rem;
+        }
+        .opcion-btn .letra {
+            background: var(--azul-cl);
+            color: var(--azul);
+            font-family: var(--font-titulo);
+            border-radius: 50%;
+            width: 32px; height: 32px;
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0;
+            font-size: 1rem;
+        }
+        .opcion-btn:hover          { border-color: var(--azul);       background: var(--azul-bg); }
+        .opcion-btn.correcta       { border-color: var(--verde-cl);   background: var(--verde-bg); color: var(--verde); }
+        .opcion-btn.incorrecta     { border-color: var(--rojo);       background: #fdecea; color: var(--rojo); }
+        .opcion-btn:disabled       { cursor: not-allowed; }
+
+        /* Resultado final del quiz */
+        .quiz-resultado {
+            display: none;
+            text-align: center;
+            padding: 1.5rem;
+        }
+        .quiz-resultado.visible { display: block; }
+        .resultado-estrella {
+            font-size: 4rem;
+            animation: latido 1.5s infinite;
+        }
+
+        /* ==========================================
+           5. ACTIVIDAD PRÁCTICA
+        ========================================== */
+        #practica { background: linear-gradient(135deg, #fff9e6, #e8f8f0); }
+
+        .practica-instruccion {
+            background: #fff;
+            border: 3px solid var(--amarillo);
+            border-radius: 16px;
+            padding: 1rem 1.5rem;
+            max-width: 700px;
+            width: 100%;
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+        .practica-instruccion strong { color: var(--verde); }
+
+        /* Hoja Excel simulada para la práctica */
+        .excel-practica {
+            background: #fff;
+            border-radius: 20px;
+            box-shadow: var(--sombra);
+            overflow: hidden;
+            max-width: 680px;
+            width: 100%;
+            border: 3px solid #c8e6f9;
+        }
+
+        .excel-prac-topbar {
+            background: #217346;
+            color: #fff;
+            padding: .5rem 1rem;
+            font-weight: 700;
+            font-size: .95rem;
+            display: flex;
+            align-items: center;
+            gap: .5rem;
+        }
+
+        /* Tabla editable */
+        .prac-tabla {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .prac-tabla th {
+            background: #1d7a45;
+            color: #fff;
+            padding: .6rem;
+            font-family: var(--font-titulo);
+            font-size: 1rem;
+            border: 1px solid #15612e;
+        }
+        .prac-tabla td {
+            border: 1.5px solid #c7d9d0;
+            padding: 0;
+            vertical-align: middle;
+        }
+        /* Primera columna (etiqueta) */
+        .prac-tabla .col-etiq {
+            background: #e8f8f0;
+            color: var(--verde);
+            font-weight: 800;
+            text-align: center;
+            font-size: 1rem;
+            padding: .5rem;
+            width: 36px;
+        }
+        /* Celda encabezado de fila */
+        .prac-tabla .fila-header {
+            background: #f0f9f4;
+            font-weight: 800;
+            color: var(--verde);
+            padding: .6rem 1rem;
+            font-size: 1rem;
+            white-space: nowrap;
+            width: 160px;
+        }
+        /* Input dentro de la tabla */
+        .prac-input {
+            width: 100%;
+            border: none;
+            padding: .6rem 1rem;
+            font-family: var(--font-cuerpo);
+            font-size: 1.05rem;
+            outline: none;
+            background: transparent;
+            color: var(--texto);
+        }
+        .prac-input:focus {
+            background: #fffde7;
+        }
+
+        /* Mini barra de fórmulas práctica */
+        .prac-formula-bar {
+            background: #f5f5f5;
+            border-bottom: 1.5px solid #ddd;
+            padding: .4rem .8rem;
+            display: flex;
+            align-items: center;
+            gap: .6rem;
+            font-size: .9rem;
+        }
+        .prac-celda-ref {
+            background: #fff;
+            border: 1.5px solid #ccc;
+            padding: .2rem .6rem;
+            border-radius: 4px;
+            font-weight: 700;
+            color: var(--verde);
+            min-width: 50px;
+            text-align: center;
+        }
+        .prac-fbar-valor {
+            flex: 1;
+            border: 1.5px solid #ccc;
+            border-radius: 4px;
+            padding: .2rem .6rem;
+            background: #fff;
+            font-size: .9rem;
+            color: #555;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Progress de la práctica */
+        .prac-progreso {
+            display: flex;
+            gap: .6rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .prac-paso {
+            background: #eee;
+            border-radius: 50px;
+            padding: .3rem .9rem;
+            font-weight: 700;
+            font-size: .9rem;
+            transition: all .3s;
+        }
+        .prac-paso.hecho { background: var(--verde-cl); color: #fff; }
+
+        /* ==========================================
+           6. CIERRE / RESUMEN
+        ========================================== */
+        #cierre {
+            background: linear-gradient(135deg, #d4f7e5 0%, #fff9e6 60%, #d6eaf8 100%);
+            text-align: center;
+            justify-content: center;
+        }
+
+        .trofeo {
+            font-size: 6rem;
+            animation: giro 3s ease-in-out infinite;
+            filter: drop-shadow(0 4px 16px rgba(245,184,0,.4));
+        }
+        @keyframes giro {
+            0%,100% { transform: rotate(-5deg) scale(1);   }
+            50%      { transform: rotate(5deg)  scale(1.08); }
+        }
+
+        .resumen-chips {
+            display: flex;
+            gap: .8rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin: 1.5rem 0;
+        }
+        .chip {
+            background: #fff;
+            border: 2.5px solid var(--verde-cl);
+            border-radius: 50px;
+            padding: .5rem 1.2rem;
+            font-weight: 700;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: .4rem;
+            color: var(--verde);
+            box-shadow: 0 3px 8px rgba(46,204,113,.15);
+        }
+
+        /* Barra de navegación inferior */
+        .nav-abajo {
+            display: flex;
+            gap: .5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+
+        /* ==========================================
+           RESPONSIVO
+        ========================================== */
+        @media (max-width: 700px) {
+            .teoria-layout    { flex-direction: column; }
+            .teoria-menu      { flex-direction: row; flex-wrap: wrap; flex: unset; }
+            .tmenu-item       { font-size: .85rem; padding: .7rem; }
+            .portada-titulo   { font-size: 2.5rem; }
+            .sec-titulo       { font-size: 1.9rem; }
+            .constructor-layout { flex-direction: column; height: auto; }
+            .sim-excel-wrap   { overflow-x: auto; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ===================== TOAST RETROALIMENTACIÓN ===================== -->
+<div id="toast" class="toast">
+    <i class="fa-solid fa-star"></i>
+    <span id="toast-texto">¡Grandioso!</span>
+</div>
+
+<!-- =====================================================================
+     1. PORTADA
+====================================================================== -->
+<section id="portada" class="screen active">
+
+    <!-- Tablita decorativa tipo Excel -->
+    <div class="portada-tabla" aria-hidden="true">
+        <div class="pe"></div>
+        <div class="pc"></div><div class="pc"></div><div class="pc"></div><div class="pc"></div>
+        <div class="ph"></div>
+        <div class="pe"></div><div class="pe"></div><div class="pe"></div><div class="pe"></div>
+        <div class="ph"></div>
+        <div class="pe"></div><div class="phe"></div><div class="pe"></div><div class="pe"></div>
+        <div class="ph"></div>
+        <div class="pe"></div><div class="pe"></div><div class="pe"></div><div class="phe"></div>
+    </div>
+
+    <div class="portada-icono">🧮</div>
+    <h1 class="portada-titulo">¡Aprendamos Excel!</h1>
+    <p class="portada-sub">Tu primera aventura con tablas mágicas 🚀</p>
+
+    <div class="badges">
+        <span class="badge">📚 4°y 5°</span>
+        <span class="badge">⏱️ Clase 1</span>
+        <span class="badge">🎯 Nivel: Principiante</span>
+    </div>
+
+    <button class="btn btn-verde" onclick="navegar('teoria')">
+        ¡Empezar a Explorar! <i class="fa-solid fa-rocket"></i>
+    </button>
+</section>
+
+
+<!-- =====================================================================
+     2. TEORÍA MONTESSORI
+====================================================================== -->
+<section id="teoria" class="screen">
+
+    <h2 class="sec-titulo">📖 Toca y Descubre</h2>
+    <p class="sec-desc">Haz clic en cada tarjeta del menú para aprender a tu propio ritmo.</p>
+
+    <div class="teoria-layout">
+
+        <!-- Menú lateral -->
+        <div class="teoria-menu">
+            <div class="tmenu-item activo" onclick="mostrarTema(0, this)">
+                <i class="fa-solid fa-question-circle" style="color:#E74C3C;font-size:1.3rem;"></i>
+                ¿Qué es Excel?
+            </div>
+            <div class="tmenu-item" onclick="mostrarTema(1, this)">
+                <i class="fa-solid fa-table-cells" style="color:#217346;font-size:1.3rem;"></i>
+                Las Celdas
+            </div>
+            <div class="tmenu-item" onclick="mostrarTema(2, this)">
+                <i class="fa-solid fa-arrows-left-right" style="color:#2E86DE;font-size:1.3rem;"></i>
+                Las Filas
+            </div>
+            <div class="tmenu-item" onclick="mostrarTema(3, this)">
+                <i class="fa-solid fa-arrows-up-down" style="color:#8E44AD;font-size:1.3rem;"></i>
+                Las Columnas
+            </div>
+            <div class="tmenu-item" onclick="mostrarTema(4, this)">
+                <i class="fa-solid fa-equals" style="color:#F39C12;font-size:1.3rem;"></i>
+                Barra de Fórmulas
+            </div>
+            <div class="tmenu-item" onclick="mostrarTema(5, this)">
+                <i class="fa-solid fa-puzzle-piece" style="color:#E74C3C;font-size:1.3rem;"></i>
+                ¿Para qué sirve?
+            </div>
+        </div>
+
+        <!-- Panel de contenido dinámico -->
+        <div class="teoria-panel" id="teoria-panel">
+            <!-- Se rellena por JS -->
+        </div>
+    </div>
+
+    <div class="nav-abajo">
+        <button class="btn" onclick="navegar('simulador')">
+            Ir al Simulador Interactivo <i class="fa-solid fa-arrow-right"></i>
+        </button>
+    </div>
+</section>
+
+
+<!-- =====================================================================
+     3. SIMULADOR INTERACTIVO
+====================================================================== -->
+<section id="simulador" class="screen">
+
+    <h2 class="sec-titulo">🔍 Explora la Hoja de Cálculo</h2>
+    <p class="sec-desc">Haz clic en cualquier celda y descubre su nombre secreto. ¡Encuentra las celdas de colores!</p>
+
+    <!-- Hoja de cálculo simulada -->
+    <div class="sim-excel-wrap">
+
+        <!-- Barra de archivo -->
+        <div class="sim-topbar">
+            <span class="dot" style="background:#FF5F56;"></span>
+            <span class="dot" style="background:#FFBD2E;"></span>
+            <span class="dot" style="background:#27C93F;"></span>
+            <span style="margin-left:.5rem;">📊 MiPrimeraHoja.xlsx</span>
+        </div>
+
+        <!-- Barra de fórmulas -->
+        <div class="sim-formula-bar">
+            <div class="sim-celda-label" id="sim-ref-box">A1</div>
+            <span style="color:#aaa;font-size:1.1rem;">ƒx</span>
+            <div class="sim-formula-input" id="sim-fx-box" style="background:#f9f9f9;color:#777;">
+                Haz clic en una celda para verla aquí...
+            </div>
+        </div>
+
+        <!-- Cabeceras de columna -->
+        <div class="sim-col-headers">
+            <div class="sim-corner"></div>
+            <div class="sim-col-h" id="col-h-A">A</div>
+            <div class="sim-col-h" id="col-h-B">B</div>
+            <div class="sim-col-h" id="col-h-C">C</div>
+            <div class="sim-col-h" id="col-h-D">D</div>
+            <div class="sim-col-h" id="col-h-E">E</div>
+        </div>
+
+        <!-- Filas de celdas -->
+        <div class="sim-tabla" id="sim-tabla">
+            <!-- Generado por JS -->
+        </div>
+    </div>
+
+    <!-- Panel de información de celda seleccionada -->
+    <div class="sim-info-panel" id="sim-info-panel">
+        <div class="cel-grande" id="sim-cel-nom">A1</div>
+        <div id="sim-cel-desc" style="font-size:1.1rem;margin-top:.4rem;"></div>
+    </div>
+
+    <!-- Leyenda de colores -->
+    <div class="sim-leyenda">
+        <div class="ley-item"><div class="ley-caja" style="background:#c7e9d5;border:2px solid #217346;"></div> Celda activa</div>
+        <div class="ley-item"><div class="ley-caja" style="background:#ffeaa7;border:2px solid #f39c12;"></div> Celda especial</div>
+        <div class="ley-item"><div class="ley-caja" style="background:#e8f0fe;border:2px solid #2E86DE;"></div> Celda normal</div>
+    </div>
+
+    <div class="nav-abajo">
+        <button class="btn btn-amarillo" onclick="navegar('quiz')">
+            ¡Al Quiz! <i class="fa-solid fa-gamepad"></i>
+        </button>
+    </div>
+</section>
+
+
+<!-- =====================================================================
+     4. QUIZ INTERACTIVO
+====================================================================== -->
+<section id="quiz" class="screen">
+
+    <h2 class="sec-titulo">🎮 El Juego de Preguntas</h2>
+    <div class="quiz-marcador">
+        <i class="fa-solid fa-star" style="color:var(--amarillo);"></i>
+        Puntos: <span id="quiz-puntaje">0</span>
+        &nbsp;|&nbsp;
+        Pregunta <span id="quiz-num">1</span> de 10
+    </div>
+
+    <!-- Tarjeta del quiz -->
+    <div class="quiz-card">
+        <!-- Barra de progreso -->
+        <div class="progreso-barra-wrap">
+            <div class="progreso-barra" id="quiz-barra"></div>
+        </div>
+
+        <!-- Área de pregunta -->
+        <div id="quiz-area">
+            <p class="quiz-pregunta" id="quiz-pregunta-texto">Pregunta</p>
+            <div class="quiz-opciones" id="quiz-opciones-cont"></div>
+        </div>
+
+        <!-- Resultado final -->
+        <div class="quiz-resultado" id="quiz-resultado">
+            <div class="resultado-estrella" id="quiz-emoji">🌟</div>
+            <h3 style="font-family:var(--font-titulo);font-size:1.8rem;margin:.8rem 0;" id="quiz-titulo-final">¡Increíble!</h3>
+            <p id="quiz-texto-final" style="font-size:1.1rem;margin-bottom:1.5rem;"></p>
+            <button class="btn btn-verde" onclick="iniciarQuiz()">
+                <i class="fa-solid fa-rotate-left"></i> Intentarlo Otra Vez
+            </button>
+            <button class="btn" onclick="navegar('practica')">
+                ¡Ir a la Práctica! <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+    </div>
+</section>
+
+
+<!-- =====================================================================
+     5. ACTIVIDAD PRÁCTICA
+====================================================================== -->
+<section id="practica" class="screen">
+
+    <h2 class="sec-titulo">✏️ Mi Información Personal</h2>
+    <p class="sec-desc">¡Ahora tú eres el experto! Llena la tabla con tus datos y crea tu primera hoja de cálculo.</p>
+
+    <!-- Instrucción -->
+    <div class="practica-instruccion">
+        🎯 <strong>Misión:</strong> Completa cada celda amarilla escribiendo tus datos.
+        Cuando termines las 4 celdas, ¡el botón mágico aparecerá!
+    </div>
+
+    <!-- Indicadores de progreso por pasos -->
+    <div class="prac-progreso" id="prac-progreso">
+        <div class="prac-paso" id="prac-p1">① Nombre</div>
+        <div class="prac-paso" id="prac-p2">② Edad</div>
+        <div class="prac-paso" id="prac-p3">③ Animal</div>
+        <div class="prac-paso" id="prac-p4">④ Color</div>
+    </div>
+
+    <!-- Hoja Excel editable -->
+    <div class="excel-practica">
+
+        <!-- Barra de archivo -->
+        <div class="excel-prac-topbar">
+            <span>📊 MiInformacion.xlsx</span>
+        </div>
+
+        <!-- Mini barra de fórmulas -->
+        <div class="prac-formula-bar">
+            <div class="prac-celda-ref" id="prac-ref">B2</div>
+            <span style="color:#aaa;">ƒx</span>
+            <div class="prac-fbar-valor" id="prac-fbar">Selecciona una celda amarilla...</div>
+        </div>
+
+        <!-- Tabla editable -->
+        <table class="prac-tabla">
+            <thead>
+                <tr>
+                    <th style="background:#1d7a45; width:40px;"></th>
+                    <th>A</th>
+                    <th>B</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Fila 1: encabezados -->
+                <tr>
+                    <td class="col-etiq">1</td>
+                    <td class="fila-header">📋 Campo</td>
+                    <td class="fila-header">✏️ Mi Dato</td>
+                </tr>
+                <!-- Fila 2: Nombre -->
+                <tr>
+                    <td class="col-etiq">2</td>
+                    <td class="fila-header">👤 Nombre</td>
+                    <td>
+                        <input type="text"
+                               class="prac-input"
+                               id="dato-nombre"
+                               placeholder="Escribe tu nombre aquí..."
+                               maxlength="30"
+                               oninput="actualizarPractica('prac-p1','dato-nombre','B2')"
+                               onfocus="mostrarRef('B2','dato-nombre')">
+                    </td>
+                </tr>
+                <!-- Fila 3: Edad -->
+                <tr>
+                    <td class="col-etiq">3</td>
+                    <td class="fila-header">🎂 Edad</td>
+                    <td>
+                        <input type="text"
+                               class="prac-input"
+                               id="dato-edad"
+                               placeholder="¿Cuántos años tienes?"
+                               maxlength="5"
+                               oninput="actualizarPractica('prac-p2','dato-edad','B3')"
+                               onfocus="mostrarRef('B3','dato-edad')">
+                    </td>
+                </tr>
+                <!-- Fila 4: Animal favorito -->
+                <tr>
+                    <td class="col-etiq">4</td>
+                    <td class="fila-header">🐾 Animal Favorito</td>
+                    <td>
+                        <input type="text"
+                               class="prac-input"
+                               id="dato-animal"
+                               placeholder="Perro, gato, delfín..."
+                               maxlength="20"
+                               oninput="actualizarPractica('prac-p3','dato-animal','B4')"
+                               onfocus="mostrarRef('B4','dato-animal')">
+                    </td>
+                </tr>
+                <!-- Fila 5: Color favorito -->
+                <tr>
+                    <td class="col-etiq">5</td>
+                    <td class="fila-header">🎨 Color Favorito</td>
+                    <td>
+                        <input type="text"
+                               class="prac-input"
+                               id="dato-color"
+                               placeholder="Rojo, azul, verde..."
+                               maxlength="20"
+                               oninput="actualizarPractica('prac-p4','dato-color','B5')"
+                               onfocus="mostrarRef('B5','dato-color')">
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Botón oculto hasta que se llenen los datos -->
+    <button class="btn btn-verde" id="btn-terminar-practica" style="display:none;margin-top:1.5rem;" onclick="terminarPractica()">
+        ✨ ¡Terminé mi tabla! ✨
+    </button>
+</section>
+
+
+<!-- =====================================================================
+     6. CIERRE / RESUMEN
+====================================================================== -->
+<section id="cierre" class="screen">
+    <div class="trofeo">🏆</div>
+    <h2 class="portada-titulo" style="margin-top:1.2rem;font-size:3rem;">¡Eres un Genio!</h2>
+    <p class="portada-sub" style="max-width:600px;margin-top:.8rem;line-height:1.7;">
+        Hoy aprendiste todo sobre la <strong>Clase 1 de Excel</strong>.
+        ¡Hiciste algo increíble!
+    </p>
+
+    <!-- Chips de lo aprendido -->
+    <div class="resumen-chips">
+        <div class="chip"><span>🧮</span> Qué es Excel</div>
+        <div class="chip"><span>📦</span> Las Celdas</div>
+        <div class="chip"><span>↔️</span> Las Filas</div>
+        <div class="chip"><span>↕️</span> Las Columnas</div>
+        <div class="chip"><span>ƒx</span> Barra de Fórmulas</div>
+        <div class="chip"><span>🎮</span> Quiz superado</div>
+        <div class="chip"><span>✏️</span> Primera tabla creada</div>
+    </div>
+
+    <p style="font-size:1.2rem;font-weight:700;color:#555;max-width:500px;text-align:center;line-height:1.6;">
+        En la próxima clase aprenderás a <strong>escribir datos y hacer sumas automáticas</strong>. ¡Sigue así! 🌟
+    </p>
+
+    <div class="nav-abajo">
+        <button class="btn btn-verde" onclick="reiniciarTodo()">
+            <i class="fa-solid fa-rotate-left"></i> Volver a Practicar
+        </button>
+    </div>
+</section>
+
+
+<!-- =====================================================================
+     JAVASCRIPT COMPLETO
+====================================================================== -->
+<script>
+/* ============================================================
+   AUDIO – Sonidos simples sin librería externa
+============================================================ */
+const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+function tocarNota(freq, tipo, duracion) {
+    const osc  = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = tipo;
+    osc.frequency.value = freq;
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    gain.gain.setValueAtTime(0.25, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duracion);
+    osc.stop(audioCtx.currentTime + duracion);
+}
+
+function sonidoOk()    { tocarNota(523, 'triangle', .12); setTimeout(() => tocarNota(659, 'triangle', .2), 130); }
+function sonidoError() { tocarNota(160, 'sawtooth', .3);  }
+function sonidoClic()  { tocarNota(400, 'sine', .06); }
+
+/* ============================================================
+   TOAST (Retroalimentación inmediata)
+============================================================ */
+function mostrarToast(texto, esError = false) {
+    const t = document.getElementById('toast');
+    const s = document.getElementById('toast-texto');
+    s.innerText = texto;
+    t.classList.toggle('error', esError);
+    t.classList.add('show');
+    if (esError) sonidoError(); else sonidoOk();
+    setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+/* ============================================================
+   NAVEGACIÓN GLOBAL
+============================================================ */
+function navegar(id) {
+    sonidoClic();
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    // Inicializaciones por sección
+    if (id === 'teoria')     mostrarTema(0, document.querySelector('.tmenu-item'));
+    if (id === 'simulador')  construirSimulador();
+    if (id === 'quiz')       iniciarQuiz();
+    if (id === 'practica')   reiniciarPractica();
+}
+
+function reiniciarTodo() { navegar('portada'); }
+
+/* ============================================================
+   DATOS DE TEORÍA
+============================================================ */
+const temas = [
+    {
+        ico: '🧮',
+        color: '#E74C3C',
+        titulo: '¿Qué es Excel?',
+        texto: `Excel es un programa de computadora que sirve para organizar
+                información dentro de una tabla llena de cuadritos.
+                Piensa en él como un <strong>cuaderno cuadriculado mágico</strong>
+                donde cada cuadrito guarda un dato: un número, una palabra o un cálculo.`,
+        mision: 'Haz clic en el botón para "abrir" Excel:',
+        accion: '💻 ¡Abrir Excel!',
+        exito: '¡Genial! Excel está listo para tus datos.'
+    },
+    {
+        ico: '📦',
+        color: '#217346',
+        titulo: 'Las Celdas',
+        texto: `Una <strong>celda</strong> es cada uno de los cuadritos de la hoja.
+                Es el lugar donde escribimos números, nombres o palabras.
+                Cada celda tiene un nombre secreto como <strong>A1, B3 o C5</strong>
+                (letra de columna + número de fila).`,
+        mision: '¡Localiza la celda B2 y haz clic!',
+        accion: '📦 Celda B2',
+        exito: '¡Correcto! B = columna, 2 = fila. ¡Ya sabes leer celdas!'
+    },
+    {
+        ico: '↔️',
+        color: '#2E86DE',
+        titulo: 'Las Filas',
+        texto: `Las <strong>filas</strong> son las líneas que van de <strong>izquierda
+                a derecha</strong> (horizontales). Se numeran con números: 1, 2, 3...
+                Imagínalas como los renglones de tu cuaderno, ¡pero en la computadora!`,
+        mision: 'Señala cuántas filas hay en una hoja de Excel:',
+        accion: '↔️ Hay más de 1 millón de filas',
+        exito: '¡Wow! Excel tiene 1,048,576 filas. ¡Eso es mucho!'
+    },
+    {
+        ico: '↕️',
+        color: '#8E44AD',
+        titulo: 'Las Columnas',
+        texto: `Las <strong>columnas</strong> van de <strong>arriba hacia abajo</strong>
+                (verticales). Se identifican con letras: A, B, C, D...
+                ¡Las columnas y las filas juntas forman la cuadrícula mágica de Excel!`,
+        mision: '¿Con qué letra empieza la primera columna?',
+        accion: '↕️ La letra A',
+        exito: '¡Exacto! La primera columna siempre es la A. ¡Eres muy listo!'
+    },
+    {
+        ico: '🧮',
+        color: '#F39C12',
+        titulo: 'Barra de Fórmulas',
+        texto: `La <strong>barra de fórmulas</strong> (marcada con <em>ƒx</em>) está
+                en la parte de arriba de la hoja. Ahí puedes ver y escribir el contenido
+                exacto de cualquier celda. Si la celda tiene una suma, ¡la fórmula aparece aquí!`,
+        mision: 'Presiona el botón para activar la barra de fórmulas:',
+        accion: 'ƒx Activar Barra',
+        exito: '¡Perfecto! Ahora ves todo lo que contiene la celda.'
+    },
+    {
+        ico: '🎯',
+        color: '#E74C3C',
+        titulo: '¿Para qué sirve Excel?',
+        texto: `Excel sirve para <strong>muchas cosas geniales</strong>: hacer listas,
+                calcular gastos, llevar el puntaje de un juego, registrar calificaciones,
+                hacer horarios y hasta crear gráficas coloridas con tus datos.`,
+        mision: '¿Cuál de estos harías con Excel?',
+        accion: '📊 ¡Lista de mis calificaciones!',
+        exito: '¡Brillante idea! Excel es perfecto para eso.'
+    }
+];
+
+function mostrarTema(idx, elem) {
+    sonidoClic();
+    document.querySelectorAll('.tmenu-item').forEach(m => m.classList.remove('activo'));
+    elem.classList.add('activo');
+    const t = temas[idx];
+
+    // Construir tarjeta visual para las partes de Excel (tema índice 1-4)
+    let extras = '';
+    if (idx === 1) { // Celdas → mostrar grid de nombres
+        extras = `
+        <div class="partes-grid">
+            ${[['A1','🟢','Primera celda'],['B2','🔵','Col B fila 2'],['C3','🟡','Col C fila 3'],['D5','🟣','Col D fila 5']].map(p=>`
+            <div class="parte-card">
+                <div class="pc-ico">${p[1]}</div>
+                <div class="pc-nom">${p[0]}</div>
+                <div class="pc-des">${p[2]}</div>
+            </div>`).join('')}
+        </div>`;
+    }
+
+    document.getElementById('teoria-panel').innerHTML = `
+        <div class="teoria-icono-grande" style="color:${t.color};">${t.ico}</div>
+        <div class="teoria-titulo-card" style="color:${t.color};">${t.titulo}</div>
+        <p class="teoria-texto">${t.texto}</p>
+        ${extras}
+        <div class="mision-box">
+            <h4>🎯 Mini Misión</h4>
+            <p>${t.mision}</p>
+            <div class="spot-interactivo" onclick="mostrarToast('${t.exito.replace(/'/g,"&#39;")}')">
+                ${t.accion}
+            </div>
+        </div>
+    `;
+}
+
+/* ============================================================
+   SIMULADOR INTERACTIVO DE HOJA DE CÁLCULO
+============================================================ */
+
+// Contenido predefinido para algunas celdas especiales
+const celdaEspecial = {
+    'B2': '🌟 Estrella',
+    'D3': '🍕 Pizza',
+    'C5': '🐶 Perrito',
+    'E1': '🎯 Meta'
+};
+
+// Descripción dinámica al hacer clic
+function describirCelda(col, fila) {
+    const ref  = `${col}${fila}`;
+    const espe = celdaEspecial[ref];
+    let desc = `Estás en la columna <strong>${col}</strong> y la fila <strong>${fila}</strong>.`;
+    if (espe) desc += ` Esta celda tiene: <strong>${espe}</strong> ✨`;
+    else       desc += ' ¡Está vacía y lista para tus datos!';
+    return { ref, desc };
+}
+
+function construirSimulador() {
+    const tabla   = document.getElementById('sim-tabla');
+    const cols    = ['A','B','C','D','E'];
+    const numFils = 7;
+    tabla.innerHTML = '';
+
+    for (let f = 1; f <= numFils; f++) {
+        const fila = document.createElement('div');
+        fila.className = 'sim-row';
+
+        // Número de fila
+        const numTd = document.createElement('div');
+        numTd.className = 'sim-row-num';
+        numTd.id = `row-num-${f}`;
+        numTd.innerText = f;
+        fila.appendChild(numTd);
+
+        cols.forEach(c => {
+            const celda = document.createElement('div');
+            celda.className = 'sim-celda';
+            celda.id = `celda-${c}${f}`;
+            celda.setAttribute('data-col', c);
+            celda.setAttribute('data-fila', f);
+
+            // Celdas especiales con emojis
+            const ref = `${c}${f}`;
+            if (celdaEspecial[ref]) {
+                celda.innerText = celdaEspecial[ref];
+                celda.style.background = '#fffde7';
+                celda.style.fontWeight = '700';
+            }
+
+            celda.addEventListener('click', function() {
+                seleccionarCelda(c, f);
+            });
+            fila.appendChild(celda);
+        });
+        tabla.appendChild(fila);
+    }
+}
+
+let ultimaCelda = null;
+
+function seleccionarCelda(col, fila) {
+    sonidoClic();
+    const cols = ['A','B','C','D','E'];
+
+    // Quitar resaltado anterior
+    if (ultimaCelda) {
+        document.getElementById(`celda-${ultimaCelda}`).classList.remove('activa');
+    }
+    cols.forEach(c => {
+        const h = document.getElementById(`col-h-${c}`);
+        if (h) h.classList.remove('resaltado');
+    });
+    for (let i = 1; i <= 7; i++) {
+        const n = document.getElementById(`row-num-${i}`);
+        if (n) n.classList.remove('resaltado');
+    }
+
+    // Aplicar resaltado nuevo
+    const ref = `${col}${fila}`;
+    ultimaCelda = ref;
+    document.getElementById(`celda-${ref}`).classList.add('activa');
+    document.getElementById(`col-h-${col}`).classList.add('resaltado');
+    document.getElementById(`row-num-${fila}`).classList.add('resaltado');
+
+    // Barra de fórmulas
+    document.getElementById('sim-ref-box').innerText = ref;
+    const espec = celdaEspecial[ref];
+    document.getElementById('sim-fx-box').innerText =
+        espec ? espec : '(celda vacía)';
+
+    // Panel de info
+    const { desc } = describirCelda(col, fila);
+    document.getElementById('sim-cel-nom').innerText = ref;
+    document.getElementById('sim-cel-desc').innerHTML = desc;
+    const panel = document.getElementById('sim-info-panel');
+    panel.classList.remove('visible');
+    void panel.offsetWidth; // reflow para reiniciar animación
+    panel.classList.add('visible');
+
+    // Toast si es celda especial
+    if (espec) {
+        mostrarToast(`¡Encontraste la celda ${ref}! Contiene: ${espec}`);
+    } else {
+        mostrarToast(`¡Muy bien! La celda ${ref} está en columna ${col}, fila ${fila}.`);
+    }
+}
+
+/* ============================================================
+   QUIZ INTERACTIVO – 10 PREGUNTAS
+============================================================ */
+const preguntasQuiz = [
+    {
+        p: '¿Qué es Excel?',
+        ops: [
+            'Un programa para dibujar paisajes',
+            'Un programa para organizar datos en tablas',
+            'Un videojuego de aventuras'
+        ],
+        c: 1
+    },
+    {
+        p: '¿Cómo se llama cada cuadrito de la hoja de cálculo?',
+        ops: ['Pixel', 'Celda', 'Casilla mágica'],
+        c: 1
+    },
+    {
+        p: '¿Las filas van en qué dirección?',
+        ops: ['De arriba hacia abajo ↕️', 'De izquierda a derecha ↔️', 'En círculos 🔄'],
+        c: 1
+    },
+    {
+        p: '¿Las columnas van en qué dirección?',
+        ops: ['De arriba hacia abajo ↕️', 'De izquierda a derecha ↔️', 'En diagonal ↘️'],
+        c: 0
+    },
+    {
+        p: '¿Con qué se identifican las columnas?',
+        ops: ['Con números (1, 2, 3...)', 'Con colores (rojo, azul...)', 'Con letras (A, B, C...)'],
+        c: 2
+    },
+    {
+        p: '¿Con qué se identifican las filas?',
+        ops: ['Con números (1, 2, 3...)', 'Con letras (A, B, C...)', 'Con símbolos (#, *, !)'],
+        c: 0
+    },
+    {
+        p: '¿Cuál es el nombre de la celda en la Columna B, Fila 3?',
+        ops: ['3B', 'B3', 'AB'],
+        c: 1
+    },
+    {
+        p: '¿Para qué sirve la Barra de Fórmulas (ƒx)?',
+        ops: [
+            'Para ver y escribir el contenido de una celda',
+            'Para cambiar el color de fondo',
+            'Para guardar el archivo'
+        ],
+        c: 0
+    },
+    {
+        p: '¿Qué podemos guardar dentro de una celda?',
+        ops: [
+            'Solo números',
+            'Solo letras',
+            'Números, palabras o fórmulas'
+        ],
+        c: 2
+    },
+    {
+        p: '¿Cuál es un buen uso de Excel en la escuela?',
+        ops: [
+            'Ver videos de música',
+            'Registrar mis calificaciones en una tabla',
+            'Chatear con amigos'
+        ],
+        c: 1
+    }
+];
+
+let quizIdx   = 0;
+let quizPts   = 0;
+let bloquear  = false;
+
+function iniciarQuiz() {
+    quizIdx  = 0;
+    quizPts  = 0;
+    bloquear = false;
+    document.getElementById('quiz-puntaje').innerText = quizPts;
+    document.getElementById('quiz-num').innerText     = 1;
+    document.getElementById('quiz-resultado').classList.remove('visible');
+    document.getElementById('quiz-area').style.display = 'block';
+    renderPregunta();
+}
+
+function renderPregunta() {
+    if (quizIdx >= preguntasQuiz.length) {
+        mostrarResultadoFinal();
+        return;
+    }
+    bloquear = false;
+    const porc = (quizIdx / preguntasQuiz.length) * 100;
+    document.getElementById('quiz-barra').style.width = `${porc}%`;
+    document.getElementById('quiz-num').innerText = quizIdx + 1;
+
+    const q = preguntasQuiz[quizIdx];
+    document.getElementById('quiz-pregunta-texto').innerText = `❓ ${q.p}`;
+
+    const letras = ['A','B','C','D'];
+    const cont   = document.getElementById('quiz-opciones-cont');
+    cont.innerHTML = '';
+
+    q.ops.forEach((op, i) => {
+        const btn = document.createElement('button');
+        btn.className = 'opcion-btn';
+        btn.innerHTML = `<span class="letra">${letras[i]}</span> ${op}`;
+        btn.onclick = () => verificarRespuesta(i, q.c, btn);
+        cont.appendChild(btn);
+    });
+}
+
+function verificarRespuesta(sel, cor, btnEl) {
+    if (bloquear) return;
+    bloquear = true;
+
+    const bts = document.querySelectorAll('.opcion-btn');
+
+    if (sel === cor) {
+        quizPts += 10;
+        document.getElementById('quiz-puntaje').innerText = quizPts;
+        btnEl.classList.add('correcta');
+        mostrarToast('¡Correcto! 🌟 +10 puntos');
+        quizIdx++;
+        setTimeout(renderPregunta, 1100);
+    } else {
+        btnEl.classList.add('incorrecta');
+        // Mostrar cuál era la correcta
+        bts[cor].classList.add('correcta');
+        mostrarToast('¡Casi! Mira cuál era la respuesta correcta y sigue intentando.', true);
+        setTimeout(() => {
+            bts.forEach(b => { b.classList.remove('incorrecta','correcta'); });
+            bloquear = false;
+        }, 1800);
+    }
+}
+
+function mostrarResultadoFinal() {
+    document.getElementById('quiz-area').style.display = 'none';
+    document.getElementById('quiz-barra').style.width  = '100%';
+    const res = document.getElementById('quiz-resultado');
+    res.classList.add('visible');
+
+    let emoji, titulo, texto;
+    if (quizPts === 100) {
+        emoji = '🏆'; titulo = '¡Puntaje Perfecto!';
+        texto = `Respondiste las 10 preguntas sin ningún error. ¡Eres un verdadero experto de Excel!`;
+    } else if (quizPts >= 70) {
+        emoji = '🌟'; titulo = '¡Excelente Trabajo!';
+        texto = `Obtuviste ${quizPts} de 100 puntos. ¡Muy bien hecho! Puedes intentarlo otra vez para mejorar.`;
+    } else {
+        emoji = '💪'; titulo = '¡Sigue Practicando!';
+        texto = `Obtuviste ${quizPts} de 100 puntos. ¡No te rindas! Repasa la teoría e inténtalo de nuevo.`;
+    }
+
+    document.getElementById('quiz-emoji').innerText      = emoji;
+    document.getElementById('quiz-titulo-final').innerText = titulo;
+    document.getElementById('quiz-texto-final').innerText  = texto;
+    mostrarToast(`${emoji} ¡Quiz terminado! ${quizPts}/100 puntos`);
+}
+
+/* ============================================================
+   ACTIVIDAD PRÁCTICA – MI INFORMACIÓN PERSONAL
+============================================================ */
+const camposPractica = {
+    'dato-nombre': 'prac-p1',
+    'dato-edad':   'prac-p2',
+    'dato-animal': 'prac-p3',
+    'dato-color':  'prac-p4'
+};
+
+function reiniciarPractica() {
+    Object.keys(camposPractica).forEach(id => {
+        document.getElementById(id).value = '';
+    });
+    Object.values(camposPractica).forEach(pid => {
+        document.getElementById(pid).classList.remove('hecho');
+    });
+    document.getElementById('btn-terminar-practica').style.display = 'none';
+    document.getElementById('prac-fbar').innerText = 'Selecciona una celda amarilla...';
+    document.getElementById('prac-ref').innerText  = '—';
+}
+
+function mostrarRef(ref, inputId) {
+    document.getElementById('prac-ref').innerText  = ref;
+    document.getElementById('prac-fbar').innerText =
+        document.getElementById(inputId).value || '(vacío)';
+}
+
+function actualizarPractica(pasoId, inputId, ref) {
+    const val   = document.getElementById(inputId).value.trim();
+    const paso  = document.getElementById(pasoId);
+    if (val.length > 0) {
+        paso.classList.add('hecho');
+    } else {
+        paso.classList.remove('hecho');
+    }
+    // Actualizar barra de fórmulas
+    document.getElementById('prac-ref').innerText  = ref;
+    document.getElementById('prac-fbar').innerText = val || '(vacío)';
+
+    // Verificar si todos los campos están completos
+    const todos = Object.keys(camposPractica).every(
+        id => document.getElementById(id).value.trim().length > 0
+    );
+    document.getElementById('btn-terminar-practica').style.display =
+        todos ? 'inline-flex' : 'none';
+}
+
+function terminarPractica() {
+    const nombre = document.getElementById('dato-nombre').value.trim();
+    mostrarToast(`🎉 ¡Bravo, ${nombre}! Tu tabla está completa. ¡Ya eres un experto de Excel!`);
+    setTimeout(() => navegar('cierre'), 1800);
+}
+
+/* ============================================================
+   INICIALIZACIÓN
+============================================================ */
+// Mostrar primer tema de teoría al cargar la página
+document.addEventListener('DOMContentLoaded', () => {
+    mostrarTema(0, document.querySelector('.tmenu-item'));
+});
+</script>
+</body>
+</html>
